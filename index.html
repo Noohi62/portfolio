@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammed Nooh portfolio</title>
+<meta name="description" content="Muhammed Nooh, Network and Security Engineer. Firewalls, switching, Wi-Fi and endpoint security: surveys, design, implementation, migration and support.">
+<meta property="og:title" content="Muhammed Nooh · Network &amp; Security Engineer">
+<meta property="og:description" content="Firewalls, switching, Wi-Fi and endpoint security: surveys, design, implementation, migration and support.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#14161a,#e9edee);--mute:light-dark(#525a62,#a4adb3);
+--soft:light-dark(#f4f6f6,#151c1e);--card:light-dark(#ffffff,#131a1c);--line:light-dark(#dde2e4,#2a3336);
+--acc:light-dark(#0b5d63,#5fb7bd);--steel:light-dark(#eef2f2,#1b2427)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.5vw,48px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto}
+.soft{background:var(--soft)}
+.lead{font-size:17px;color:var(--mute);max-width:66ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav .me{flex:none;font-family:"Inter Tight",sans-serif;font-weight:600;margin-right:auto;padding-right:16px;color:var(--ink);text-decoration:none}
+nav a{flex:none;text-decoration:none;padding:10px 10px;border-radius:6px;font-size:15px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.role{font-size:19px;margin:12px 0 20px;color:var(--acc);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.glance{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card)}
+.glance h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.gl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.gl span{color:var(--mute)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.cols3 h3{font-size:18px;margin-bottom:6px}
+.cols3 p{color:var(--mute)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.live,.chip.wip{color:var(--acc);border-color:var(--acc)}
+.card h4{margin:6px 0 2px;font-size:14px;font-weight:600;color:var(--mute)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:4px}
+.result{background:var(--soft);border-radius:6px;padding:10px 14px;font-weight:500;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+figure{margin:0}
+.dg{overflow-x:auto;border-radius:8px;background:var(--soft);border:1px solid var(--line);padding:8px}
+.dg svg{display:block;width:100%;min-width:500px;height:auto;color:var(--ink)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:10px;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.steps li{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px}
+.steps li.hot{border-color:var(--acc);color:var(--acc);font-weight:600}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:14px}
+.row{border-top:1px solid var(--line);padding:14px 0}
+.row b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;font-weight:600;margin-bottom:2px}
+.row small{color:var(--mute);font-size:14.5px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.tk h3{font-size:17px}
+.tk dl{margin:0;display:grid;gap:6px}
+.tk dt{font-size:13px;color:var(--mute);font-weight:600}
+.tk dd{margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:14px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.skills h3{font-size:17px;margin-bottom:10px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.cert{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:96px;justify-content:center}
+.cert b{font-family:"Inter Tight",sans-serif;font-size:16px;font-weight:600;line-height:1.25}
+.cert span{color:var(--mute);font-size:14px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cl{display:grid;gap:0;font-size:17px}
+.cl div{border-top:1px solid var(--line);padding:10px 0}
+.cl small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:900px){.hero,.projects,.case,.contact{grid-template-columns:minmax(0,1fr)}.tix,.certs,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tix,.certs,.skills,.cols3,.more,.ints{grid-template-columns:minmax(0,1fr)}.card,.case{padding:16px}nav .me{display:none}}
+
+.vnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vnav a{text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-weight:500;background:var(--card)}
+.vnav a:hover,.vnav a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.vtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.vtag{color:var(--acc);font-weight:500;margin:8px 0 14px}
+.does{margin:0 0 18px;padding-left:18px}
+.does li{margin-bottom:6px}
+.sub{font-size:14px;font-weight:600;color:var(--mute);margin:26px 0 4px}
+.vcerts{margin-top:14px;font-size:14.5px;color:var(--mute)}
+.vcerts b{color:var(--ink);font-weight:600}
+.row .sec{display:block;font-size:13.5px;color:var(--acc);margin-bottom:4px}
+.life{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;padding:0}
+.life span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:15px;font-weight:500;background:var(--card)}
+.life i{color:var(--mute);font-style:normal;align-self:center}
+.certhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.certhead h2{margin:0}
+.cert small{font-size:13px;color:var(--acc);font-weight:600}
+.what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:18px}
+.what div{border-top:2px solid var(--acc);padding-top:12px}
+.what b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:600;margin-bottom:4px}
+.what span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.what{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.what{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.vtop{grid-template-columns:minmax(0,1fr)}}
+.vtop.solo{grid-template-columns:minmax(0,1fr)}
+.does.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
+.list2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:18px}
+.list2 .row{padding:16px 0}
+.tool{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px}
+.tool p{max-width:70ch;margin:0}
+.tool figure{margin-top:8px}
+#support .what,#integrations .what{gap:28px 40px}
+@media(max-width:700px){.does.two,.list2{grid-template-columns:minmax(0,1fr)}}
+
+/* lower part: one calm column, nothing side by side */
+.low .wrap{max-width:880px}
+.low .vtop,.low .more,.low .list2,.low .what,.low .contact,.low .does.two{grid-template-columns:minmax(0,1fr)!important}
+.low .vtop{gap:24px}
+.low h2{margin-bottom:4px}
+.low .does{list-style:none;padding:0;margin:4px 0 20px;display:block}
+.low .does li{position:relative;padding:7px 0 7px 22px;margin:0;border-bottom:1px solid var(--line)}
+.low .does li:last-child{border-bottom:0}
+.low .does li::before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.low .dg{background:var(--card);padding:14px}
+.low figcaption{margin-top:10px}
+.low .sub{text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;color:var(--acc);margin:40px 0 12px}
+.low .more.pj{display:grid;gap:14px;margin-top:0}
+.low .more.pj .row{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 22px}
+.low .more.pj .row b{margin-bottom:4px}
+.low .box,.low .more.tkx,.low .list2,.low #slaw{display:block;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 22px;margin-top:0}
+.low .more.tkx .row,.low .list2 .row,.low #slaw div{border:0;border-top:1px solid var(--line);padding:16px 0}
+.low .more.tkx .row:first-child,.low .list2 .row:first-child,.low #slaw div:first-child{border-top:0}
+.low #slaw b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;font-weight:600;margin-bottom:2px}
+.low #slaw span{color:var(--mute);font-size:14.5px}
+.low .wrap > h3{margin:44px 0 14px!important}
+.low .tool h3{margin:0}
+.low .steps{flex-direction:column;flex-wrap:nowrap;background:none;border:0;padding:0;gap:0;counter-reset:st;margin:20px 0 0}
+.low .steps li{flex:none;position:relative;counter-increment:st;background:none;border:0;border-radius:0;padding:10px 0 18px 48px;font-size:16px}
+.low .steps li::before{content:counter(st);position:absolute;left:0;top:5px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:600}
+.low .steps li::after{content:"";position:absolute;left:16px;top:38px;bottom:0;width:1.5px;background:var(--line)}
+.low .steps li:last-child{padding-bottom:4px}
+.low .steps li:last-child::after{display:none}
+.low .steps li.hot{color:var(--acc);font-weight:600}
+.low .steps li.hot::before{background:var(--acc);color:#fff}
+.low .tool{margin-top:40px}
+.low .contact .cl{max-width:420px}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a class="me" href="#about">Muhammed Nooh</a><a href="#certifications">Certifications</a><a href="#vendors">Work by vendor</a><a href="#support">Support</a><a href="#integrations">Automation</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band" id="about" style="border-top:0"><div class="wrap">
+<p class="role" style="margin:0 0 14px">Muhammed Nooh · Network &amp; Security Engineer · Noventiq (UAE), Dubai</p>
+<h1 style="max-width:20ch">I plan, build and support secure enterprise networks.</h1>
+<p class="lead" style="margin-top:18px">From site surveys and design to new installs, migrations and day-to-day support tickets, across firewalls, switching, Wi-Fi and endpoint security.</p>
+<div class="life" id="life"></div>
+<div class="btns"><a class="btn" href="#vendors">See my work</a><a class="btn ghost" href="#contact">Contact</a></div>
+</div></header>
+
+<section class="band soft" id="certifications"><div class="wrap">
+<div class="certhead"><h2>Certifications</h2><a class="btn ghost" href="https://www.credly.com/users/muhammed-nooh-nk.dc0a0100/badges/credly">Verify on Credly</a></div>
+<div class="certs" id="clist"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What I do</h2>
+<div class="what" id="what"></div>
+<h3 style="margin-top:34px">How I work on every change</h3>
+<div id="how"></div>
+</div></section>
+
+<section class="band soft low" id="vendors"><div class="wrap">
+<h2>Work by vendor</h2>
+<p class="lead">What I do on each vendor's side, with examples. Customers are shown by sector, not by name.</p>
+<div class="vnav" id="vnav"></div>
+</div></section>
+
+<div id="vlist"></div>
+
+<section class="band soft low" id="support"><div class="wrap">
+<h2>Support and SLA management</h2>
+<p class="lead">I own customer tickets from the first report to closure, within the agreed SLA, in Freshworks and ManageEngine.</p>
+<div id="sla" style="margin-top:24px"></div>
+<div class="what" id="slaw" style="margin-top:32px"></div>
+<h3 style="margin-top:48px">Kinds of tickets I close</h3>
+<div class="list2" id="kinds"></div>
+</div></section>
+
+
+<section class="band low" id="integrations"><div class="wrap">
+<h2>Automation and integrations</h2>
+<p class="lead">Scripts, API pulls and tools I use to collect evidence, build inventories and cut manual work, and the systems I connect together.</p>
+<div class="list2" id="ilist"></div>
+<div class="tool">
+<h3>Noohii's Conversion Tool</h3>
+<p class="vtag" style="margin:0">My own browser tool · ASA to FortiGate and FortiGate to FortiGate</p>
+<p>A free tool built around how I migrate. It keeps the policy order, and it gives a step-by-step paste script with a list of anything not migrated.</p>
+<p>It never creates HA, admin accounts or trusted hosts, so nobody loses access during a migration.</p>
+<figure id="toolfig"></figure>
+</div>
+</div></section>
+
+
+
+<footer class="band soft low" id="contact"><div class="wrap contact">
+<div>
+<h2>Contact</h2>
+<p class="lead">Feel free to get in touch about network and security work.</p>
+<div class="btns"><a class="btn" href="https://www.linkedin.com/in/muhammed-nooh-00245b235/">LinkedIn profile</a><a class="btn ghost" href="mailto:noohnk62@gmail.com">Email me</a></div>
+</div>
+<div class="cl">
+<div><small>Email</small>noohnk62@gmail.com</div>
+<div><small>Location</small>Abu Dhabi and Dubai, UAE</div>
+</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Diagram: nodes [id,x,y,w,h,lines,style], edges [from,to,label,style]
+function graph(W,H,nodes,edges,aria){
+  const N={};nodes.forEach(n=>N[n[0]]=n);
+  const clip=(n,dx,dy)=>{const hw=n[3]/2,hh=n[4]/2,t=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return[n[1]+dx*t,n[2]+dy*t]};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" font-family="Inter,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
+  let labels='';
+  edges.forEach(([a,b,lab,st=''])=>{
+    const A=N[a],B=N[b],dx=B[1]-A[1],dy=B[2]-A[2],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const [x1,y1]=clip(A,ux,uy),[x2,y2]=clip(B,-ux,-uy);
+    const hot=st.includes('hot'),dash=st.includes('dash'),two=st.includes('two');
+    s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${hot?'var(--acc)':'currentColor'}" stroke-width="${hot?3:1.6}" ${dash?'stroke-dasharray="6 5"':''} marker-end="url(#${hot?'ar':'ah'})" ${two?`marker-start="url(#${hot?'ar':'ah'})"`:''}/>`;
+    if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2,ls=lab.split('|'),w=Math.max(...ls.map(t=>t.length))*6.6+12,h=ls.length*15+6;
+      labels+=`<rect x="${(mx-w/2).toFixed(1)}" y="${(my-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="4" fill="var(--steel)"/>`+ls.map((t,i)=>`<text x="${mx.toFixed(1)}" y="${(my-h/2+15+i*15).toFixed(1)}" text-anchor="middle" font-size="12" fill="${hot?'var(--acc)':'currentColor'}" font-weight="${hot?600:400}">${esc(t)}</text>`).join('');}
+  });
+  nodes.forEach(([id,x,y,w,h,ls,st=''])=>{
+    const hot=st.includes('hot'),dash=st.includes('dash'),dark=st.includes('dark');
+    s+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="${dark?'currentColor':'var(--card)'}" stroke="${hot?'var(--acc)':'currentColor'}" stroke-width="${hot?2.5:1.4}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+    const lines=ls.split('|'),y0=y-(lines.length-1)*8;
+    s+=lines.map((t,i)=>`<text x="${x}" y="${(y0+i*16+4.5).toFixed(1)}" text-anchor="middle" font-size="${i?12:13.5}" font-weight="${i?400:600}" fill="${dark?'var(--card)':'currentColor'}">${esc(t)}</text>`).join('');
+  });
+  return s+labels+'</svg>';
+}
+
+function cdg(W,H,B,Ls,aria){
+ const mk=`<defs><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="cma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" font-family="Inter,system-ui,sans-serif">`+mk;
+ Ls.forEach(([d,st='',lab,lx,ly,anc='start'])=>{const hot=st.includes('hot');const c=hot?'var(--acc)':'currentColor',m=hot?'cma':'cm';
+  s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${hot?2.5:1.5}" ${st.includes('dash')?'stroke-dasharray="5 4"':''} ${st.includes('end')||!st.includes('noarrow')?`marker-end="url(#${m})"`:''} ${st.includes('two')?`marker-start="url(#${m})"`:''}/>`;
+  if(lab)s+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="12.5" fill="${hot?'var(--acc)':'currentColor'}" font-weight="${hot?600:400}">${esc(lab)}</text>`;});
+ B.forEach(([x,y,w,hh,t,sub,st=''])=>{const hot=st==='hot',dash=st==='dash';
+  s+=`<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8" fill="var(--card)" stroke="${hot?'var(--acc)':'currentColor'}" stroke-width="${hot?2.5:1.3}" ${dash?'stroke-dasharray="5 4"':''}/><text x="${x}" y="${sub?y-5:y+5}" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">${esc(t)}</text>`+(sub?`<text x="${x}" y="${y+16}" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".75">${esc(sub)}</text>`:'');});
+ return s+'</svg>';
+}
+const steps=(arr,hot=-1)=>`<ol class="steps">${arr.map((t,i)=>`<li${i===hot?' class="hot"':''}>${esc(t)}</li>`).join('')}</ol>`;
+
+
+const V=[
+{id:'fortinet',name:'Fortinet',tag:'FortiGate · FortiAP · FortiAnalyzer · FortiManager · FortiClient EMS',
+ intro:'Most of my work is on FortiGate: migrations from other vendors and older models, HA upgrades, VPN, hardening and day-to-day tickets.',
+ does:['Migrate Cisco ASA, Palo Alto and older FortiGate configs to new FortiGate HA pairs, with a baseline before and checks after','Plan FortiOS upgrades along the supported path with HA, keeping downtime to seconds','Build site-to-site IPsec with SD-WAN health checks, dial-up IPsec for remote users, and tunnels to Azure','Move remote users from SSL VPN to IPsec dial-up for FortiOS 7.6, with FortiClient, LDAP groups and FortiToken MFA','Lock down admin access with custom ports, trusted sources and local-in policies, checked per VDOM','Assess FortiGates against CIS Benchmarks and fix the findings in agreed change windows','Install FortiAP Wi-Fi managed from the FortiGate, and send logs to FortiAnalyzer','Work with FortiManager, FortiClient EMS (ZTNA) and Fortinet TAC','Hand over each job with a firewall document for the customer and a FortiClient guide for users'],
+ prod:['FortiGate HA','FortiOS 7.x','SD-WAN','IPsec','VDOMs','FortiManager','FortiAnalyzer','FortiClient EMS / ZTNA','FortiToken','FortiAP'],
+ certs:'NSE 6 Secure Networking, FCP Secure Networking, NSE 4 FortiOS, FortiOS 7.6 Administrator, FortiManager 7.6 Administrator',
+ fig:()=>cdg(760,360,[
+  [170,60,260,64,'Branch site','FortiGate HA pair','hot'],
+  [590,60,260,64,'Head office','FortiGate HA pair (was Cisco ASA)','hot'],
+  [380,190,260,64,'Internet','New lines at both sites'],
+  [380,310,260,64,'MPLS (ISP)','Kept as fallback, to be removed','dash']
+ ],[
+  ['M300 60 H460','hot two','IPsec over internet',380,48,'middle'],
+  ['M200 92 V190 H250','','new line',208,140],
+  ['M560 92 V190 H510','','new line',552,140,'end'],
+  ['M100 92 V310 H250','dash noarrow'],
+  ['M660 92 V310 H510','dash noarrow']
+ ],'Two FortiGate HA pairs linked by IPsec over new internet lines, with the old MPLS kept only as fallback'),
+ cap:'Example: two sites moved from Cisco ASA and MPLS to FortiGate HA with IPsec over internet.',
+ work:[
+  ['Cisco ASA to FortiGate refresh across two sites','Enterprise customer · Dubai and Sharjah','Replaced a Cisco ASA HA pair (about 200 rules, static NAT) and the second site\'s firewall with FortiGate HA pairs, then moved inter-site traffic from MPLS to IPsec. The customer agreed to sign-off in Nov 2026; tunnel 2 follows the second line.'],
+  ['FortiGate migration with SD-WAN','Corporate office · Dubai · May 2026','Moved the office to a new FortiGate firewall with both internet lines active together in SD-WAN, a dial-up IPsec VPN for remote staff in place of SSL VPN, and new switch configs. Delivered with a firewall handover document and a FortiClient user guide.'],
+  ['HA upgrade with about 1 second of downtime','Investment firm · Abu Dhabi','Took a FortiGate HA pair along the supported upgrade path to FortiOS 7.6, with the upgrade document for the customer.'],
+  ['Restricted NOC access to school firewalls','International school group','Took over a FortiClient EMS ZTNA pilot with Entra ID SAML, then rolled out WAN management on a custom port open only to the office IP.'],
+  ['HA upgrade with a history of failed rejoins','Insurance company','Ran read-only pre-checks first, upgraded 7.6.6 to 7.6.8 with both units synced at the end, and wrote up the rejoin behaviour for TAC.'],
+  ['FortiGate to FortiGate refreshes','Several customers','Moves from older FortiGate firewalls to new ones, bringing older FortiOS configs to 7.6 and fixing commands the new firmware rejects.'],
+  ['SSL VPN to IPsec dial-up','Enterprise customers','Prepared remote access for FortiOS 7.6, which drops SSL VPN tunnel mode.']],
+ sup:[
+  ['Outlook and OneDrive drops after an upgrade','Found autodiscover to the on-prem Exchange hitting an implicit deny between firewalls, and a 1492 path MTU. New policies and TCP MSS 1452 cut affected users from many a day to one or two.'],
+  ['LAN users lost internet','The web filter blocked every site while FortiGuard was unreachable. Allowed as a quick fix, then enabled DNS over UDP with TAC.'],
+  ['VPN users could not reach servers after 7.6.9','Downgraded the HA pair to 7.6.8, confirmed access, and found a leftover SSL VPN route to remove before the next try.'],
+  ['VPN drops to Azure','Found a Phase 1 lifetime mismatch (86400 against Azure\'s 28800) and gave the fix plan.'],
+  ['Admin page unreachable','Proved a hardware fault on the LAN ports (12–31% loss against 0% on WAN) and advised replacement.'],
+  ['Blank admin page on a new major FortiOS','Checked the config, restarted only the GUI process to avoid an outage, and opened a TAC case.'],
+  ['Teams phone on the voice VLAN','Allowed the device by MAC address to Microsoft services only.'],
+  ['Lost super-admin access','Worked a critical-priority case to restore admin access after every super-admin login on a firewall was lost.'],
+  ['Published web service stopped working','Worked a port-forward (NAT) failure for an HTTPS service on the firewall.'],
+  ['FortiManager Cloud security advisory','Showed the customer their version was affected and that the upgrade causes no traffic downtime.']]},
+
+{id:'cisco',name:'Cisco',tag:'Catalyst switches · routers · ASA firewalls · Duo · ISE',
+ intro:'Cisco Catalyst switching, Cisco ASA as the starting point in migrations, and Cisco Duo for multi-factor sign-in.',
+ does:['Configure Cisco Catalyst switches, routers and ASA firewalls','Upgrade Catalyst IOS-XE, including core switches in StackWise Virtual','Plan core switch replacements, moving VSS cores to new stacked switches','Trace devices through ARP, MAC tables and CDP/LLDP across core and access switches','Read Cisco ASA configs (ACLs, NAT, failover) and rebuild them on FortiGate','Set up Cisco Duo MFA with the Authentication Proxy, RADIUS and Active Directory, including Duo for VPN users on a Palo Alto firewall','Harden switch management: SSH only from the management VLAN, HTTP off, unused ports shut, DHCP snooping','Work with Cisco FTD and FMC firewalls in assessments'],
+ prod:['Catalyst switches','Cisco routers','StackWise Virtual','VSS','IOS-XE','Cisco ASA','Cisco FTD / FMC','Cisco Duo','Cisco ISE'],
+ certs:'Cisco Black Belt Fire Jumper: Deployment ISE 301/302 and Deployment Duo 301',
+ fig:()=>cdg(800,235,[
+  [110,60,190,64,'Remote user','SSL VPN login'],
+  [320,60,190,64,'Firewall','RADIUS client'],
+  [600,60,230,64,'Duo Auth Proxy','Checks password, asks Duo','hot'],
+  [470,195,220,64,'Active Directory','Checks the password'],
+  [700,195,180,64,'Duo cloud','Sends the push']
+ ],[
+  ['M205 60 H225',''],
+  ['M415 60 H485','hot','RADIUS',450,48,'middle'],
+  ['M600 92 V130 M470 130 H700','noarrow'],
+  ['M470 130 V163',''],
+  ['M700 130 V163','']
+ ],'VPN logins go from the firewall to the Duo proxy, which checks the password in Active Directory and asks Duo to send a push'),
+ cap:'Example: Duo MFA in front of a remote-access VPN. The firewall only talks RADIUS to the proxy.',
+ work:[
+  ['Network assessment and hardening','Government office · Dubai · Feb 2026','Reviewed the findings with the customer and their integrator, then worked through the agreed fixes with backups before and after: SSH only from the management VLAN, SSH hardening, HTTP off, unused ports shut, DHCP snooping and VLAN 1 cleanup. Guest traffic separation on the Cisco FTD was planned with the integrator.'],
+  ['Catalyst switch refresh','Non-profit organisation · Dubai · Feb 2026','Replaced older Catalyst switches with a new switch stack, with backups before and after.'],
+  ['Switch replacements across offices','Government entity · Dubai · 2026','Moved DMZ switches to new Catalyst switches and set up new core and server switches, keeping dated backups at each step.'],
+  ['Core switch upgrade in StackWise Virtual','Enterprise customer','Supporting engineer on an IOS-XE upgrade copied by USB, with a short two-day runbook.'],
+  ['Core switch replacement','Enterprise customer','Moving an old VSS core to new switches stacked by DAC. The first cutover was rolled back at the customer\'s request and is being rescheduled.'],
+  ['Duo MFA for a remote-access VPN','Enterprise customer','Handled the Duo side (RADIUS application, Authentication Proxy against Active Directory) while another engineer did the firewall.'],
+  ['Catalyst switch review for an assessment','School in Qatar','Collected and reviewed 40+ Catalyst switches for the CIS assessment.']],
+ sup:[
+  ['Security alert on three internal IPs','Traced each flagged IP to a ClearPass server, a device on an AP port and an address not on the network, so the SOC could close the alert.'],
+  ['Standby core showing sync messages','Confirmed the standby was ready to take over (SSO, standby hot) and safe to leave before the migration.'],
+  ['Network amplifier offline in another building','It worked once moved next to its twin, so I narrowed the fault to the building link.'],
+  ['Switch booting in Meraki mode after leaving a stack','Worked through console access and boot settings on the Catalyst switch.']]},
+
+{id:'meraki',name:'Cisco Meraki',tag:'Cloud-managed switches and Wi-Fi · Dashboard API',
+ intro:'Meraki switches and access points for many customers across the UAE, from installs to audits and firmware.',
+ does:['Install and manage Meraki MS switches and MR access points','Audit networks through the Dashboard and the API for CIS assessments','Plan staged firmware upgrades, pilot switches first','Check AP dual uplinks and link aggregation after switch upgrades','Raise RMAs and support cases with clear test evidence'],
+ prod:['Meraki MS','Meraki MR','Meraki Dashboard','Dashboard API','Staged upgrades'],
+ certs:'',
+ fig:()=>steps(['Collect configs and API exports','Check against CIS Benchmarks','Findings with evidence','Plan meeting with the school','Change window with before and after checks','Validate and sign off'],4),
+ cap:'Example: the same six steps for every school in a group assessment, across Meraki, FortiGate and Catalyst.',
+ work:[
+  ['Security assessment and remediation','International school group · 16 schools, UAE and Qatar','Wrote the assessments for two schools and am remediating about 8 schools to one standard, as one of two engineers.'],
+  ['AP uplink audit after a switch upgrade','Investment firm · Abu Dhabi','After two APs did not return and TAC found two APs on one aggregation port, I checked every AP\'s two uplinks floor by floor.'],
+  ['Staged firmware for a critical advisory','School','Showed there was no stable alternative to the fixed MS release and planned the upgrade in stages, pilot switches first.']],
+ sup:[
+  ['AP dead after a firmware upgrade','A laptop got link on the same cable and port, so the AP was faulty. Raised the RMA with the tests listed.'],
+  ['Whole site offline overnight','Switches and APs dropped at the same minute, which pointed to the firewall or ISP rather than the switches.'],
+  ['SSIDs hidden on a switch-only network','The Dashboard hides Wi-Fi menus there, so I pulled the SSID list through the API as evidence.']]},
+
+{id:'aruba',name:'HPE Aruba',tag:'AOS-CX switching · Aruba Central · Wi-Fi',
+ intro:'Aruba switching and Wi-Fi, mostly cloud-managed in Aruba Central.',
+ does:['Migrate Aruba switches and APs to Aruba Central with site groups and GreenLake licences','Design SSIDs: 802.1X against Microsoft NPS, guest with captive portal, and a separate IoT SSID','Write hardening reports to CIS and fill customer security checklists','Convert and upgrade APs between AOS-10 and Instant over TFTP','Configure VLANs, tagged uplinks and link aggregation on AOS-CX, ProCurve and Instant On','Write GUI guides for AOS 8 controllers, such as checking licences and adding new APs'],
+ prod:['Aruba switches','Aruba APs','AOS-CX','AOS-S','Mobility Controller','Instant On','Aruba Central','HPE GreenLake','ClearPass'],
+ certs:'',
+ fig:()=>cdg(760,360,[
+  [380,55,320,64,'Aruba Central','One group per site · GreenLake licences','hot'],
+  [130,190,230,64,'Site 1 · 11 APs','2 new + 1 existing switch'],
+  [380,190,230,64,'Site 2 · 25 APs','3 new switches'],
+  [630,190,230,64,'Site 3 · 21 APs','2 new + 1 existing switch'],
+  [380,315,320,64,'Customer NPS (RADIUS)','802.1X login for corporate Wi-Fi','dash']
+ ],[
+  ['M380 87 V122 M130 122 H630','noarrow'],
+  ['M130 122 V158',''],['M380 122 V158',''],['M630 122 V158',''],
+  ['M130 222 V253 H630 M630 253 V222','dash noarrow'],
+  ['M380 253 V283','dash']
+ ],'Three sites managed from Aruba Central, each in its own group, with corporate Wi-Fi logins checked by the customer RADIUS server'),
+ cap:'Example: three sites in Aruba Central, each its own group; Wi-Fi logins go to the customer\'s RADIUS.',
+ work:[
+  ['Aruba Central migration across 3 sites','Industrial manufacturer','7 new switches, 2 existing switches integrated and 57 access points, with new AP and uplink VLANs, one handover document for all sites and an AP inventory dashboard.'],
+  ['Preventive maintenance health check','School · Dubai · Sep 2025','Checked about 16 HPE Aruba switches and a FortiGate HA pair for health, HA sync and firmware against recommended versions, and wrote the maintenance report.'],
+  ['Hardening report for cybersecurity sign-off','Same customer','Wrote a CIS-aligned Secure Hardening Report and filled the customer\'s 115-item AP checklist from Central evidence.']],
+ sup:[
+  ['AP would not join the Wi-Fi cluster','LLDP showed it ran AOS-10 while the others ran Instant, so I converted it to Instant and it joined.']]},
+
+{id:'paloalto',name:'Palo Alto Networks',tag:'Next-generation firewalls',
+ intro:'Palo Alto as the source firewall in a migration to FortiGate, and certified on the platform.',
+ does:['Add Cisco Duo MFA for VPN users on Palo Alto firewalls, and limit VPN access to the right user group','Register the new firewalls and contracts, and run the converter case with the vendor','Review the converted config line by line against the Palo Alto backup','Keep the new firewall behaving exactly like the old one'],
+ prod:['Palo Alto firewalls','FortiConverter','FortiGate'],
+ certs:'Palo Alto Networks Certified Network Security Professional',
+ fig:()=>steps(['Palo Alto backup','FortiConverter service','Our review and fixes','New FortiGate HA pair'],2),
+ cap:'Example: the converter gives a base file; the line-by-line review is where the real work is.',
+ work:[
+  ['Palo Alto to FortiGate migration','Enterprise customer','In progress. Fortinet\'s converter fixed DHCP relay only, so we use its file as the base and fix the rest ourselves; HA is set up by our team.']],
+ sup:[]},
+
+{id:'crowdstrike',name:'CrowdStrike',tag:'Falcon endpoint detection and response',
+ intro:'CrowdStrike Falcon rollouts, sensor management and API integrations.',
+ does:['Plan pilot rollouts across Windows, macOS and Linux with SCCM and install scripts','Solve install conflicts with other endpoint agents','Manage sensor versions and upgrades','Build API integrations, and coordinate vulnerability assessment and pen tests with CrowdStrike','Run health checks and quarterly reviews, set up read-only accounts and onboard identity threat protection','Export Falcon logs for customer audits'],
+ prod:['Falcon','Falcon sensor','Prevention policies','SCCM','Falcon API'],
+ certs:'',
+ fig:()=>cdg(800,235,[
+  [400,55,320,64,'Falcon cloud console','Prevention and detection policies','hot'],
+  [400,190,260,64,'Pilot group','50 endpoints and 10 servers'],
+  [125,190,210,64,'SCCM','Install script with customer ID'],
+  [675,190,210,64,'Conflicting agent','Removed before install','dash']
+ ],[
+  ['M400 158 V87','hot','sensors report',410,128],
+  ['M230 190 H270','','',0,0],
+  ['M570 190 H530','dash']
+ ],'Sensors installed through SCCM on a pilot group report to the Falcon cloud; a conflicting agent had to be removed first'),
+ cap:'Example: a pilot rollout through SCCM, where one conflicting agent was the only blocker.',
+ work:[
+  ['Falcon EDR rollout','Dubai customer','Coordinated between the customer and the project team, planned a 60-system pilot at about 20 installs a day, and fixed an agent conflict so sensors installed cleanly.']],
+ sup:[
+  ['Servers stuck on an old sensor','Worked through upgrades past version 6.24, needed for certificate rotation, including maintenance-token errors.']]},
+
+{id:'others',name:'Microsoft and other tools',tag:'Identity · cloud · surveys · operations',
+ intro:'The systems around the network that my projects connect to, and the tools I use every day.',
+ does:['Office 365 support: Outlook, Teams, OneDrive and SharePoint','Microsoft NPS, Entra ID SAML and Azure VPN gateways','Forcepoint with Duo MFA, Zscaler and Check Point','Ekahau Wi-Fi surveys, including a 9-floor hotel','Freshworks and ManageEngine for tickets, SolarWinds for monitoring','As-built, handover and hardening documents'],
+ prod:['Office 365','Entra ID','Azure','Microsoft NPS','Forcepoint','Zscaler','Check Point','Ekahau AI Pro'],
+ certs:'Check Point Certified Security Expert (CCSE) R82',
+ fig:null,cap:'',work:[],sup:[]}
+];
+
+const I=[
+['Meraki Dashboard API','Read-only exports of a whole organisation to JSON, used as assessment evidence.'],
+['Inventory and access pulls','Access point lists with model and firmware, and admin accounts with 2FA, saved to CSV.'],
+['Python and PowerShell','Scripts for device discovery, wireless client audits and network reports.'],
+['Reports and dashboards','An access point inventory dashboard for a three-site Aruba project, and Excel trackers.'],
+['CrowdStrike and SIEM','Falcon API integrations, QRadar API work and SolarWinds monitoring.'],
+['Identity and cloud','Entra ID SAML, Microsoft NPS for 802.1X, Duo with Active Directory, and IPsec to Azure.']
+];
+
+const C=[
+['Palo Alto Networks','Certified Network Security Professional','Valid to Dec 2028'],
+['Fortinet','NSE 6 Certified in Secure Networking','Valid to Jul 2028'],
+['Fortinet','Certified Professional, Secure Networking','Valid to Jul 2028'],
+['Fortinet','NSE 4 Certified in FortiOS','Valid to Jul 2028'],
+['Fortinet','FortiOS 7.6 Administrator','Issued Jul 2026'],
+['Fortinet','FortiManager 7.6 Administrator','Issued Jul 2026'],
+['Check Point','Certified Security Expert (CCSE) R82','Red Education · Jun 2026'],
+['Cisco','Black Belt Fire Jumper: ISE 301/302','Partner training'],
+['Cisco','Black Belt Fire Jumper: Duo 301','Partner training']
+];
+
+const rows=(a,sec)=>`<div class="more ${sec?'pj':'tkx'}">${a.map(r=>`<div class="row"><b>${esc(r[0])}</b>${sec?`<span class="sec">${esc(r[1])}</span><small>${esc(r[2])}</small>`:`<small>${esc(r[1])}</small>`}</div>`).join('')}</div>`;
+const fig=v=>{if(!v.fig)return '';const f=v.fig();return `<figure>${f.startsWith('<svg')?`<div class="dg">${f}</div>`:f}<figcaption>${esc(v.cap)}</figcaption></figure>`};
+
+
+const W=[
+['Surveys and design','Ekahau Wi-Fi surveys, network reviews, and design and upgrade recommendations.'],
+['New implementations','FortiGate, FortiAP, Cisco, Meraki and Aruba installs, from first config to handover.'],
+['Migrations and upgrades','Cisco ASA, Palo Alto and older FortiGates to new HA pairs; firmware upgrades with little or no downtime.'],
+['VPN and remote access','Site-to-site IPsec with SD-WAN, dial-up IPsec for users, MFA with Duo and FortiToken.'],
+['Assessments and hardening','CIS Benchmark gap analysis, then fixes in agreed windows with evidence for sign-off.'],
+['Endpoint security','CrowdStrike Falcon rollouts, sensor upgrades and integrations.']
+];
+document.getElementById('life').innerHTML=['Survey','Design','Implement','Migrate','Support'].map(t=>`<span>${esc(t)}</span>`).join('<i>→</i>');
+document.getElementById('what').innerHTML=W.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('how').innerHTML=steps(['Backup and baseline','Plan with a rollback','Change in an agreed window','Check against the baseline','Document for the customer'],-1);
+document.getElementById('sla').innerHTML=steps(['Log the ticket','Categorise and prioritise','Troubleshoot to the root cause','Resolve, or escalate to tier 2/3 or vendor TAC','Update the customer and close'],-1);
+document.getElementById('kinds').innerHTML=[
+['Firmware and vulnerabilities','Upgrades and fixes for security advisories.'],
+['Firewall changes','NAT, port forwarding, allow lists and VPN issues.'],
+['Access and identity','Lost admin access, new accounts and Duo MFA.'],
+['Wi-Fi','Offline APs, client connections and coverage.'],
+['Switching and cabling','Ports, PoE, VLANs, fibre links and faulty hardware.'],
+['New sites','Network rollouts for new branch and nursery sites.'],
+['Endpoint security','CrowdStrike health checks, reviews and audit logs.'],
+['Maintenance and surveys','Quarterly preventive maintenance and site surveys.']
+].map(([b,t])=>`<div class="row"><b>${esc(b)}</b><small>${esc(t)}</small></div>`).join('');
+document.getElementById('slaw').innerHTML=[
+['Within SLA','Every ticket is worked inside its response and resolution times.'],
+['Ticketing tools','Freshworks and ManageEngine, from logging to closure.'],
+['Vendor cases','Fortinet TAC, Cisco, Meraki and HPE, including RMAs.']
+].map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+document.getElementById('vnav').innerHTML=V.map(v=>`<a href="#${v.id}">${esc(v.name)}</a>`).join('');
+document.getElementById('vlist').innerHTML=V.map((v,i)=>`<section class="band low${i%2?' soft':''}" id="${v.id}"><div class="wrap">
+<h2>${esc(v.name)}</h2><p class="vtag">${esc(v.tag)}</p>
+<div class="vtop${v.fig?'':' solo'}"><div><p>${esc(v.intro)}</p><ul class="does${v.fig?'':' two'}">${v.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+<div class="tags">${v.prod.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+${v.certs?`<p class="vcerts"><b>Certified:</b> ${esc(v.certs)}</p>`:''}</div>
+${v.fig?`<div>${fig(v)}</div>`:''}</div>
+${v.work.length?`<p class="sub">Projects</p>${rows(v.work,1)}`:''}
+${v.sup.length?`<p class="sub">Support tickets</p>${rows(v.sup,0)}`:''}
+</div></section>`).join('');
+document.getElementById('ilist').innerHTML=I.map(([b,s])=>`<div class="row"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
+document.getElementById('toolfig').innerHTML=steps(['Paste the config','Clean it','Map old ports to new','Paste script','Not-migrated list'],3)+'<figcaption>Every input line is tracked, so nothing is dropped without showing in the list.</figcaption>';
+document.getElementById('clist').innerHTML=C.map(([i,b,s])=>`<div class="cert"><small>${esc(i)}</small><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
